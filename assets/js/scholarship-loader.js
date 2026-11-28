@@ -79,7 +79,13 @@
   function getFromCache(country) {
     try {
       const data = localStorage.getItem('hl_scholarships_' + (country || 'all'));
-      return data ? JSON.parse(data) : null;
+      if (!data) return null;
+      const parsed = JSON.parse(data);
+      if (Array.isArray(parsed) && parsed.some(it => it.name === 'status' || it.school === 'status')) {
+        localStorage.removeItem('hl_scholarships_' + (country || 'all'));
+        return null;
+      }
+      return parsed;
     } catch(e) {
       return null;
     }
@@ -225,10 +231,58 @@
       const lines = csvText.trim().split(/\r?\n/);
       if (lines.length < 2) return;
 
-      // 1. Kiểm tra xem Sheet có phải dạng dọc (Key ở cột B/C, Value ở cột E) như bảng hướng dẫn không
+      // 1. ƯU TIÊN BẢNG NGANG CHUẨN (Horizontal Table):
+      // Dòng đầu tiên (lines[0]) là Tiêu đề: country, school, name, badge, value...
+      const rawHeaders = parseCSVLine(lines[0]);
+      const headers = rawHeaders.map(normalizeHeader);
+      const isHorizontal = headers.includes('country') && (headers.includes('school') || headers.includes('name'));
+
+      if (isHorizontal) {
+        const items = [];
+        for (let i = 1; i < lines.length; i++) {
+          const line = lines[i].trim();
+          if (!line) continue;
+          const cols = parseCSVLine(line);
+          if (cols.length < 2) continue;
+
+          const row = {};
+          headers.forEach((h, idx) => {
+            row[h] = cols[idx] || '';
+          });
+
+          const rowCountry = (row.country || '').toLowerCase().trim();
+          const filterCountry = (country || '').toLowerCase().trim();
+
+          if (!filterCountry || rowCountry === filterCountry || rowCountry.includes(filterCountry)) {
+            const status = (row.status || 'open').toLowerCase().trim();
+            if (status !== 'closed' && status !== 'hết hạn' && status !== 'đã đóng') {
+              items.push({
+                id: row.id || `sheet-${i}`,
+                country: rowCountry,
+                school: row.school || '',
+                name: row.name || '',
+                badge: row.badge || 'HỌC BỔNG',
+                badge_type: (row.badge_type || 'emerald').split(/[\s,(]/)[0].toLowerCase(),
+                value: row.value || '',
+                condition: row.condition || '',
+                deadline: row.deadline || '',
+                status: 'open'
+              });
+            }
+          }
+        }
+
+        if (items.length > 0) {
+          renderScholarships(items, container);
+          return;
+        }
+      }
+
+      // 2. NẾU KHÔNG PHẢI BẢNG NGANG: Hỗ trợ bảng dọc (Vertical Key-Value)
       let isVertical = false;
       const verticalItem = {};
-      lines.forEach(line => {
+      lines.forEach((line, lineIdx) => {
+        if (lineIdx === 0) return; // Bỏ qua dòng đầu tiên
         const cols = parseCSVLine(line);
         if (cols.length >= 2) {
           cols.forEach(cell => {
@@ -255,8 +309,7 @@
         }
       });
 
-      // Nếu là bảng dọc và có thông tin học bổng (như Sunway vừa sửa)
-      if (isVertical && verticalItem.name) {
+      if (isVertical && verticalItem.name && verticalItem.name !== 'status') {
         try {
           const respJson = await fetch('/assets/data/scholarships.json');
           if (respJson.ok) {
@@ -277,49 +330,9 @@
         }
       }
 
-      // 2. Xử lý dạng bảng ngang chuẩn (Dòng 1 là Tiêu đề, các dòng sau là danh sách)
-      const rawHeaders = parseCSVLine(lines[0]);
-      const headers = rawHeaders.map(normalizeHeader);
-      const items = [];
-
-      for (let i = 1; i < lines.length; i++) {
-        const line = lines[i].trim();
-        if (!line) continue;
-        const cols = parseCSVLine(line);
-        if (cols.length < 2) continue;
-
-        const row = {};
-        headers.forEach((h, idx) => {
-          row[h] = cols[idx] || '';
-        });
-
-        const rowCountry = (row.country || '').toLowerCase().trim();
-        const filterCountry = (country || '').toLowerCase().trim();
-
-        if (!filterCountry || rowCountry === filterCountry || rowCountry.includes(filterCountry)) {
-          const status = (row.status || 'open').toLowerCase().trim();
-          if (status !== 'closed' && status !== 'hết hạn' && status !== 'đã đóng') {
-            items.push({
-              id: row.id || `sheet-${i}`,
-              country: rowCountry,
-              school: row.school || '',
-              name: row.name || '',
-              badge: row.badge || 'HỌC BỔNG',
-              badge_type: row.badge_type || 'emerald',
-              value: row.value || '',
-              condition: row.condition || '',
-              deadline: row.deadline || '',
-              status: 'open'
-            });
-          }
-        }
-      }
-      if (items.length > 0) {
-        renderScholarships(items, container);
-      } else {
-        console.warn('[ScholarshipLoader] Google Sheet chưa có dòng dữ liệu học bổng khớp, dùng JSON fallback');
-        loadFromJson(country, container);
-      }
+      // 3. Fallback cuối cùng
+      console.warn('[ScholarshipLoader] Sử dụng fallback JSON');
+      loadFromJson(country, container);
     } catch (err) {
       console.error('[ScholarshipLoader] Lỗi đọc Google Sheet:', err);
       loadFromJson(country, container);
