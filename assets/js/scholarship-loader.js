@@ -207,6 +207,59 @@
       const lines = csvText.trim().split(/\r?\n/);
       if (lines.length < 2) return;
 
+      // 1. Kiểm tra xem Sheet có phải dạng dọc (Key ở cột B/C, Value ở cột E) như bảng hướng dẫn không
+      let isVertical = false;
+      const verticalItem = {};
+      lines.forEach(line => {
+        const cols = parseCSVLine(line);
+        if (cols.length >= 2) {
+          cols.forEach(cell => {
+            const key = normalizeHeader(cell);
+            if (HEADER_MAP[key] && !verticalItem[key]) {
+              isVertical = true;
+              let val = cols[cols.length - 1] || '';
+              if (key === 'badge_type') {
+                val = val.split(/[\s,(]/)[0].toLowerCase();
+              }
+              if (key === 'country') {
+                const cLower = val.toLowerCase();
+                if (cLower.includes('malaysia')) val = 'malaysia';
+                else if (cLower.includes('singapore')) val = 'singapore';
+                else if (cLower.includes('uc')) val = 'uc';
+                else if (cLower.includes('philippines')) val = 'philippines';
+              }
+              if (key === 'status') {
+                val = val.toLowerCase().includes('open') ? 'open' : val;
+              }
+              verticalItem[key] = val;
+            }
+          });
+        }
+      });
+
+      // Nếu là bảng dọc và có thông tin học bổng (như Sunway vừa sửa)
+      if (isVertical && verticalItem.name) {
+        try {
+          const respJson = await fetch('/assets/data/scholarships.json');
+          if (respJson.ok) {
+            const baseData = await respJson.json();
+            const list = baseData.filter(it => it.country.toLowerCase() === (country || 'malaysia').toLowerCase());
+            const existingIdx = list.findIndex(it => it.school && verticalItem.school && it.school.toLowerCase().includes(verticalItem.school.toLowerCase()));
+            if (existingIdx !== -1) {
+              list[existingIdx] = { ...list[existingIdx], ...verticalItem };
+            } else {
+              list.unshift(verticalItem);
+            }
+            renderScholarships(list, container);
+            return;
+          }
+        } catch (e) {
+          renderScholarships([verticalItem], container);
+          return;
+        }
+      }
+
+      // 2. Xử lý dạng bảng ngang chuẩn (Dòng 1 là Tiêu đề, các dòng sau là danh sách)
       const rawHeaders = parseCSVLine(lines[0]);
       const headers = rawHeaders.map(normalizeHeader);
       const items = [];
