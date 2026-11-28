@@ -15,12 +15,26 @@
   const nextYear = currentYear + 1;
   const academicYearText = `${currentYear} - ${nextYear}`;
 
-  // 2. Tìm link Google Sheet (Hỗ trợ qua biến toàn cục, thẻ meta hoặc localStorage)
+  // 2. Tự động chuyển đổi bất kỳ link Google Sheet nào thành link CSV trực tiếp
+  function toGoogleSheetCsvUrl(rawUrl) {
+    if (!rawUrl) return null;
+    const match = rawUrl.match(/\/spreadsheets\/d\/([a-zA-Z0-9-_]+)/);
+    if (match && match[1]) {
+      return `https://docs.google.com/spreadsheets/d/${match[1]}/gviz/tq?tqx=out:csv`;
+    }
+    return rawUrl;
+  }
+
+  // Link Google Sheet của Hằng Lương Edu
+  const DEFAULT_SHEET_URL = 'https://docs.google.com/spreadsheets/d/1KZKNCJ-Go7wMmTA8YBoYcawMZC5HXIwMksLAPg50LMo/gviz/tq?tqx=out:csv';
+
   const metaSheet = document.querySelector('meta[name="scholarship-sheet-url"]');
-  let GOOGLE_SHEET_CSV_URL = window.GOOGLE_SHEET_CSV_URL || 
-                            (metaSheet ? metaSheet.getAttribute('content') : null) || 
-                            localStorage.getItem('scholarship_sheet_url') || 
-                            null;
+  let GOOGLE_SHEET_CSV_URL = toGoogleSheetCsvUrl(
+    window.GOOGLE_SHEET_CSV_URL || 
+    (metaSheet ? metaSheet.getAttribute('content') : null) || 
+    localStorage.getItem('scholarship_sheet_url') || 
+    DEFAULT_SHEET_URL
+  );
 
   // Cập nhật tất cả các vị trí hiển thị năm học trên trang
   function updateAcademicYears() {
@@ -229,7 +243,12 @@
           }
         }
       }
-      renderScholarships(items, container);
+      if (items.length > 0) {
+        renderScholarships(items, container);
+      } else {
+        console.warn('[ScholarshipLoader] Google Sheet chưa có dòng dữ liệu học bổng khớp, dùng JSON fallback');
+        loadFromJson(country, container);
+      }
     } catch (err) {
       console.error('[ScholarshipLoader] Lỗi đọc Google Sheet:', err);
       loadFromJson(country, container);
