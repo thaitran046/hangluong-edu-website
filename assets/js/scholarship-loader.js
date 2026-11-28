@@ -70,6 +70,21 @@
     indigo: 'text-indigo-700'
   };
 
+  function saveToCache(country, items) {
+    try {
+      localStorage.setItem('hl_scholarships_' + (country || 'all'), JSON.stringify(items));
+    } catch(e) {}
+  }
+
+  function getFromCache(country) {
+    try {
+      const data = localStorage.getItem('hl_scholarships_' + (country || 'all'));
+      return data ? JSON.parse(data) : null;
+    } catch(e) {
+      return null;
+    }
+  }
+
   // Render danh sách học bổng ra HTML
   function renderScholarships(items, container) {
     if (!container) return;
@@ -82,6 +97,9 @@
       `;
       return;
     }
+
+    // Lưu vào bộ nhớ đệm để lần sau hiển thị 0ms ngay lập tức, chống hiện tượng chớp số cũ
+    saveToCache(container.getAttribute('data-country'), items);
 
     const html = items.map(item => {
       const bColor = item.badge_type || 'emerald';
@@ -317,6 +335,13 @@
 
     const country = container.getAttribute('data-country') || '';
 
+    // BƯỚC 1: Hiển thị ngay từ Cache (nếu có) trong 0ms, không bao giờ bị chớp giật nội dung cũ
+    const cachedItems = getFromCache(country);
+    if (cachedItems && cachedItems.length > 0) {
+      renderScholarships(cachedItems, container);
+    }
+
+    // BƯỚC 2: Tải ngầm bản mới nhất từ Google Sheet hoặc JSON
     if (GOOGLE_SHEET_CSV_URL) {
       loadFromGoogleSheet(GOOGLE_SHEET_CSV_URL, country, container);
     } else {
