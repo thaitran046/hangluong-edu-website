@@ -3,7 +3,7 @@
  * Tự động hóa năm học theo thời gian thực và quản lý dữ liệu học bổng tập trung.
  * Hỗ trợ nạp dữ liệu từ:
  *   1. File JSON cục bộ: /assets/data/scholarships.json
- *   2. Google Sheets trực tiếp (nếu cấu hình GOOGLE_SHEET_CSV_URL)
+ *   2. Google Sheets trực tiếp (qua link CSV xuất bản của Google Sheets)
  */
 
 (function () {
@@ -15,9 +15,12 @@
   const nextYear = currentYear + 1;
   const academicYearText = `${currentYear} - ${nextYear}`;
 
-  // 2. Cấu hình Google Sheet (Nếu muốn chuyển sang dùng Google Sheets thì dán link CSV vào đây)
-  // Ví dụ: https://docs.google.com/spreadsheets/d/e/2PACX-1v.../pub?output=csv
-  let GOOGLE_SHEET_CSV_URL = null;
+  // 2. Tìm link Google Sheet (Hỗ trợ qua biến toàn cục, thẻ meta hoặc localStorage)
+  const metaSheet = document.querySelector('meta[name="scholarship-sheet-url"]');
+  let GOOGLE_SHEET_CSV_URL = window.GOOGLE_SHEET_CSV_URL || 
+                            (metaSheet ? metaSheet.getAttribute('content') : null) || 
+                            localStorage.getItem('scholarship_sheet_url') || 
+                            null;
 
   // Cập nhật tất cả các vị trí hiển thị năm học trên trang
   function updateAcademicYears() {
@@ -126,47 +129,104 @@
       const data = await response.json();
       const filtered = data.filter(item => {
         const matchCountry = !country || item.country.toLowerCase() === country.toLowerCase();
-        const matchStatus = item.status !== 'closed';
+        const matchStatus = !item.status || item.status.toLowerCase() !== 'closed';
         return matchCountry && matchStatus;
       });
       renderScholarships(filtered, container);
     } catch (err) {
       console.warn('[ScholarshipLoader] Sử dụng fallback tĩnh:', err);
-      // Giữ nguyên fallback tĩnh đã có trong HTML
     }
+  }
+
+  // Hàm chuẩn hóa tên cột tiếng Việt hoặc tiếng Anh
+  const HEADER_MAP = {
+    country: ['country', 'quoc_gia', 'quoc gia', 'quốc gia', 'nước'],
+    school: ['school', 'truong', 'tên trường', 'trường'],
+    name: ['name', 'ten_hoc_bong', 'tên học bổng', 'học bổng', 'title'],
+    badge: ['badge', 'huy_hieu', 'huy hiệu', 'loại'],
+    badge_type: ['badge_type', 'màu', 'mau_sac', 'màu sắc', 'color'],
+    value: ['value', 'muc_hoc_bong', 'mức học bổng', 'giá trị', 'gia_tri'],
+    condition: ['condition', 'dieu_kien', 'điều kiện', 'yêu cầu', 'yeu_cau'],
+    deadline: ['deadline', 'han_nop', 'hạn nộp', 'hạn chót', 'han_chot'],
+    status: ['status', 'trang_thai', 'trạng thái']
+  };
+
+  function normalizeHeader(raw) {
+    const clean = raw.trim().toLowerCase();
+    for (const [standardKey, aliases] of Object.entries(HEADER_MAP)) {
+      if (aliases.includes(clean)) return standardKey;
+    }
+    return clean;
+  }
+
+  // Bộ bóc tách dòng CSV chuẩn (xử lý dấu phẩy nằm trong dấu ngoặc kép)
+  function parseCSVLine(line) {
+    const result = [];
+    let cur = '';
+    let inQuotes = false;
+    for (let i = 0; i < line.length; i++) {
+      const c = line[i];
+      if (c === '"') {
+        if (inQuotes && line[i + 1] === '"') {
+          cur += '"';
+          i++;
+        } else {
+          inQuotes = !inQuotes;
+        }
+      } else if (c === ',' && !inQuotes) {
+        result.push(cur.trim());
+        cur = '';
+      } else {
+        cur += c;
+      }
+    }
+    result.push(cur.trim());
+    return result;
   }
 
   // Tải dữ liệu từ Google Sheet (CSV format)
   async function loadFromGoogleSheet(url, country, container) {
     try {
       const response = await fetch(url);
+      if (!response.ok) throw new Error('Không thể tải Google Sheet CSV: ' + response.status);
       const csvText = await response.text();
-      const lines = csvText.trim().split('\n');
+      const lines = csvText.trim().split(/\r?\n/);
       if (lines.length < 2) return;
 
-      const headers = lines[0].split(',').map(h => h.trim().toLowerCase());
+      const rawHeaders = parseCSVLine(lines[0]);
+      const headers = rawHeaders.map(normalizeHeader);
       const items = [];
 
       for (let i = 1; i < lines.length; i++) {
-        const cols = lines[i].split(',').map(c => c.trim().replace(/^"|"$/g, ''));
-        if (cols.length < headers.length) continue;
+        const line = lines[i].trim();
+        if (!line) continue;
+        const cols = parseCSVLine(line);
+        if (cols.length < 2) continue;
 
         const row = {};
-        headers.forEach((h, idx) => { row[h] = cols[idx]; });
+        headers.forEach((h, idx) => {
+          row[h] = cols[idx] || '';
+        });
 
-        if (row.country && (!country || row.country.toLowerCase() === country.toLowerCase())) {
-          items.push({
-            id: row.id || `sheet-${i}`,
-            country: row.country,
-            school: row.school || '',
-            name: row.name || row.title || '',
-            badge: row.badge || 'HỌC BỔNG',
-            badge_type: row.badge_type || 'emerald',
-            value: row.value || '',
-            condition: row.condition || '',
-            deadline: row.deadline || '',
-            status: row.status || 'open'
-          });
+        const rowCountry = (row.country || '').toLowerCase().trim();
+        const filterCountry = (country || '').toLowerCase().trim();
+
+        if (!filterCountry || rowCountry === filterCountry || rowCountry.includes(filterCountry)) {
+          const status = (row.status || 'open').toLowerCase().trim();
+          if (status !== 'closed' && status !== 'hết hạn' && status !== 'đã đóng') {
+            items.push({
+              id: row.id || `sheet-${i}`,
+              country: rowCountry,
+              school: row.school || '',
+              name: row.name || '',
+              badge: row.badge || 'HỌC BỔNG',
+              badge_type: row.badge_type || 'emerald',
+              value: row.value || '',
+              condition: row.condition || '',
+              deadline: row.deadline || '',
+              status: 'open'
+            });
+          }
         }
       }
       renderScholarships(items, container);
@@ -199,10 +259,18 @@
     init();
   }
 
-  // Xuất API toàn cục để có thể đổi nguồn dữ liệu bất cứ lúc nào
+  // Xuất API toàn cục để quản trị và kiểm tra
   window.ScholarshipEngine = {
-    setGoogleSheetUrl: function (url) {
+    setGoogleSheetUrl: function (url, saveToStorage) {
       GOOGLE_SHEET_CSV_URL = url;
+      if (saveToStorage) {
+        localStorage.setItem('scholarship_sheet_url', url);
+      }
+      init();
+    },
+    clearGoogleSheetUrl: function () {
+      GOOGLE_SHEET_CSV_URL = null;
+      localStorage.removeItem('scholarship_sheet_url');
       init();
     },
     refresh: init,
