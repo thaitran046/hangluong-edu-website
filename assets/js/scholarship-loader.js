@@ -91,7 +91,9 @@
     }
   }
 
-  // Render danh sách học bổng ra HTML
+  const DEFAULT_VISIBLE_COUNT = 3;
+
+  // Render danh sách học bổng ra HTML (Mặc định 3 suất hot nhất để khớp chiều cao với bảng học phí)
   function renderScholarships(items, container) {
     if (!container) return;
 
@@ -107,13 +109,13 @@
     // Lưu vào bộ nhớ đệm để lần sau hiển thị 0ms ngay lập tức, chống hiện tượng chớp số cũ
     saveToCache(container.getAttribute('data-country'), items);
 
-    const html = items.map(item => {
+    function createCardHTML(item) {
       const bColor = item.badge_type || 'emerald';
       const badgeClass = BADGE_STYLES[bColor] || BADGE_STYLES.emerald;
       const valueClass = VALUE_STYLES[bColor] || VALUE_STYLES.emerald;
 
       return `
-        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm hover:border-amber-400 hover:shadow-md transition-all duration-200 group" data-scholarship-id="${item.id || ''}">
+        <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-sm hover:border-amber-400 hover:shadow-md transition-all duration-200 group" data-scholarship-id="${item.id || ''}">
           <div class="flex flex-col sm:flex-row justify-between items-start gap-4">
             <div class="flex-1">
               <div class="flex flex-wrap items-center gap-2 mb-1.5">
@@ -140,7 +142,7 @@
                 ${item.value}
               </span>
               <button onclick="if(typeof openConsultModal === 'function'){ openConsultModal('Xét học bổng ' + '${(item.school || '').replace(/'/g, "\\'")}', '${(item.name || '').replace(/'/g, "\\'")}') } else { window.location.href='#lien-he'; }" 
-                      class="mt-2 px-3 py-1.5 text-xs font-bold text-brand-navy hover:text-white bg-amber-100 hover:bg-brand-navy rounded-lg transition-colors flex items-center gap-1 shadow-sm">
+                      class="mt-2 px-3 py-1.5 text-xs font-bold text-brand-navy hover:text-white bg-amber-100 hover:bg-brand-navy rounded-lg transition-colors flex items-center gap-1 shadow-sm cursor-pointer">
                 <span>Nộp hồ sơ</span>
                 <span class="text-[10px]">→</span>
               </button>
@@ -148,7 +150,29 @@
           </div>
         </div>
       `;
-    }).join('');
+    }
+
+    const visibleItems = items.slice(0, DEFAULT_VISIBLE_COUNT);
+    const hiddenItems = items.slice(DEFAULT_VISIBLE_COUNT);
+
+    let html = `
+      <div class="space-y-3.5" id="visible-scholarships-list">
+        ${visibleItems.map(createCardHTML).join('')}
+      </div>
+    `;
+
+    if (hiddenItems.length > 0) {
+      html += `
+        <div id="more-scholarships-wrapper" class="space-y-3.5 hidden pt-3.5 border-t border-slate-100 transition-all duration-300">
+          ${hiddenItems.map(createCardHTML).join('')}
+        </div>
+        <button id="toggle-scholarships-btn" onclick="window.toggleScholarshipsList && window.toggleScholarshipsList()" 
+                class="w-full mt-3 py-2.5 px-4 rounded-xl bg-amber-50 hover:bg-amber-100/80 text-amber-900 hover:text-brand-navy font-bold text-xs flex items-center justify-center gap-2 border border-amber-200/80 transition-all shadow-sm cursor-pointer">
+          <span id="toggle-scholarships-text">Xem thêm ${hiddenItems.length} suất học bổng khác</span>
+          <span id="toggle-scholarships-arrow" class="text-xs transition-transform">▾</span>
+        </button>
+      `;
+    }
 
     container.innerHTML = html;
 
@@ -158,6 +182,30 @@
       countBadge.textContent = `(Đang mở: ${items.length} suất)`;
     }
   }
+
+  // Hàm chuyển đổi ẩn/hiện các suất học bổng thêm
+  window.toggleScholarshipsList = function() {
+    const moreWrapper = document.getElementById('more-scholarships-wrapper');
+    const toggleBtnText = document.getElementById('toggle-scholarships-text');
+    const toggleBtnArrow = document.getElementById('toggle-scholarships-arrow');
+    if (!moreWrapper || !toggleBtnText || !toggleBtnArrow) return;
+
+    const isHidden = moreWrapper.classList.contains('hidden');
+    if (isHidden) {
+      moreWrapper.classList.remove('hidden');
+      toggleBtnText.textContent = 'Thu gọn bớt danh sách học bổng';
+      toggleBtnArrow.textContent = '▴';
+    } else {
+      moreWrapper.classList.add('hidden');
+      const count = moreWrapper.querySelectorAll('[data-scholarship-id]').length;
+      toggleBtnText.textContent = `Xem thêm ${count} suất học bổng khác`;
+      toggleBtnArrow.textContent = '▾';
+      const container = document.getElementById('scholarship-list-container');
+      if (container) {
+        container.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+  };
 
   // Tải dữ liệu từ File JSON
   async function loadFromJson(country, container) {
