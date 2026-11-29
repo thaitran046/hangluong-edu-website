@@ -1,7 +1,7 @@
 /**
  * Hằng Lương Edu - Smart Study Abroad Destination Matcher
  * Công Cụ Tìm Quốc Gia Du Học Theo Ngân Sách, Bậc Học, Ngành Học & Mục Tiêu
- * Thiết kế chuẩn CRO theo mô hình phễu Edutime tối ưu hóa cho du học Hằng Lương
+ * Thiết kế chuẩn CRO tối ưu trải nghiệm và tỷ lệ chuyển đổi cho du học Hằng Lương
  */
 
 (function () {
