@@ -402,7 +402,7 @@
         <!-- Callout Banner: Trắc nghiệm hướng nghiệp & Tư vấn ngoài giờ -->
         <div class="mt-4 pt-3 border-t border-slate-800 flex flex-wrap items-center justify-between text-xs text-slate-400 gap-2">
           <a href="#test-holland" class="text-amber-400 font-semibold hover:underline flex items-center gap-1">
-            🎯 Chưa biết chọn ngành? Làm Trắc Nghiệm Hướng Nghiệp Holland 1 Phút &rarr;
+            🎯 Chưa biết chọn ngành? Làm Bài Test Hướng Nghiệp Holland (108 Câu) &rarr;
           </a>
           <button onclick="openConsultModal('Khách đặt hẹn ngoài giờ', '', true)" class="text-emerald-400 hover:text-emerald-300 font-medium">
             🌙 Hỗ trợ tư vấn ngoài giờ hành chính (17h00 - 21h00)
@@ -1102,53 +1102,8 @@
         </p>
       </div>
 
-      <!-- 2 LỰA CHỌN RÕ RÀNG (SIDE-BY-SIDE CARDS) THEO ĐÚNG CHỈ ĐẠO ANH THÁI -->
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-5xl mx-auto">
-        
-        <!-- CARD 1: DÀNH CHO NGƯỜI BẬN RỘN (BẢN NHANH 60 GIÂY) -->
-        <div class="bg-white/10 backdrop-blur-md rounded-3xl p-6 sm:p-8 border border-white/20 hover:border-amber-400 hover:bg-white/15 transition-all flex flex-col justify-between space-y-6 group shadow-2xl relative overflow-hidden">
-          <div class="space-y-4">
-            <div class="flex items-center justify-between">
-              <span class="w-12 h-12 rounded-2xl bg-amber-500/20 text-amber-400 flex items-center justify-center text-2xl font-black border border-amber-400/30">
-                ⚡
-              </span>
-              <span class="text-[11px] font-bold text-amber-300 bg-amber-500/20 px-3 py-1 rounded-full border border-amber-400/40 uppercase tracking-wider">
-                Bản Nhanh 60 Giây
-              </span>
-            </div>
-            
-            <div>
-              <h3 class="text-xl sm:text-2xl font-black font-heading text-white group-hover:text-amber-300 transition-colors">
-                Trắc Nghiệm Nhanh 60s
-              </h3>
-              <p class="text-xs text-slate-300 mt-2 leading-relaxed">
-                6 câu hỏi cốt lõi đo lường nhanh 6 trục RIASEC (Thực hành, Nghiên cứu, Sáng tạo, Xã hội, Quản lý, Quy củ). Nhận ngay biểu đồ tính cách và Top 3 ngành học tiềm năng nhất.
-              </p>
-            </div>
-
-            <ul class="space-y-2 text-xs text-slate-200 pt-2 border-t border-white/10">
-              <li class="flex items-center gap-2">
-                <span class="text-amber-400 font-bold">✓</span>
-                <span>Thực hiện siêu tốc chỉ trong 1 phút</span>
-              </li>
-              <li class="flex items-center gap-2">
-                <span class="text-amber-400 font-bold">✓</span>
-                <span>Biểu đồ tỷ lệ 6 nhóm tính cách trực quan</span>
-              </li>
-              <li class="flex items-center gap-2">
-                <span class="text-amber-400 font-bold">✓</span>
-                <span>Gợi ý trường & học bổng 2026 tức thì</span>
-              </li>
-            </ul>
-          </div>
-
-          <button type="button" onclick="openHollandQuizModal()" class="w-full py-4 bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-slate-950 font-black rounded-2xl text-xs sm:text-sm shadow-xl hover:shadow-amber-500/30 transition-all flex items-center justify-center gap-2 cursor-pointer hover:scale-[1.02]">
-            <span>⚡ Làm Trắc Nghiệm Nhanh 60 Giây ⚡</span>
-            <span>&rarr;</span>
-          </button>
-        </div>
-
-        <!-- CARD 2: DÀNH CHO CHỌN NGÀNH DU HỌC (BÀI TEST TOÀN DIỆN 108 CÂU) -->
+      <!-- BÀI TEST TOÀN DIỆN 108 CÂU (DUY NHẤT - CHUẨN XÁC CAO) -->
+      <div class="max-w-3xl mx-auto">
         <div class="bg-gradient-to-br from-amber-500/15 via-white/10 to-white/5 backdrop-blur-md rounded-3xl p-6 sm:p-8 border-2 border-amber-400/60 hover:border-amber-400 transition-all flex flex-col justify-between space-y-6 group shadow-2xl relative overflow-hidden">
           <div class="space-y-4">
             <div class="flex items-center justify-between">
@@ -1162,14 +1117,14 @@
             
             <div>
               <h3 class="text-xl sm:text-2xl font-black font-heading text-white group-hover:text-amber-300 transition-colors">
-                Bài Test Toàn Diện 108 Câu
+                Bài Test Toàn Diện 108 Câu (Holland RIASEC)
               </h3>
-              <p class="text-xs text-slate-300 mt-2 leading-relaxed">
-                Hệ thống 108 mệnh đề chuyên sâu phân tích toàn diện xu hướng hành vi, sở thích và năng lực. Báo cáo phân tích chuyên sâu được chuyển tiếp đến chuyên viên tư vấn 1:1 Hằng Lương.
+              <p class="text-xs sm:text-sm text-slate-300 mt-2 leading-relaxed">
+                Hệ thống 108 mệnh đề chuyên sâu phân tích toàn diện xu hướng hành vi, sở thích và năng lực. Báo cáo phân tích chuyên sâu được chuyển tiếp đến chuyên viên tư vấn 1:1 Hằng Lương để đảm bảo độ chính xác cao nhất.
               </p>
             </div>
 
-            <ul class="space-y-2 text-xs text-slate-200 pt-2 border-t border-white/10">
+            <ul class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs text-slate-200 pt-3 border-t border-white/10">
               <li class="flex items-center gap-2">
                 <span class="text-amber-400 font-bold">✓</span>
                 <span>108 Tiêu chí đánh giá chuẩn hóa quốc tế</span>
@@ -1185,12 +1140,11 @@
             </ul>
           </div>
 
-          <a href="/trac-nghiem-holland" target="_blank" class="w-full py-4 bg-white hover:bg-amber-400 hover:text-slate-950 text-brand-navy font-black rounded-2xl text-xs sm:text-sm border-2 border-amber-400 shadow-xl transition-all flex items-center justify-center gap-2 text-center hover:scale-[1.02]">
-            <span>🏆 Bài Test Toàn Diện 108 Câu (1.850+ Đã Làm) 🎯</span>
+          <a href="/trac-nghiem-holland" target="_blank" class="w-full py-4 bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-500 hover:to-amber-600 text-slate-950 font-black rounded-2xl text-xs sm:text-sm shadow-xl hover:shadow-amber-500/30 transition-all flex items-center justify-center gap-2 text-center hover:scale-[1.01]">
+            <span>🏆 Bắt Đầu Bài Test Toàn Diện 108 Câu (1.850+ Đã Làm) 🎯</span>
             <span>&rarr;</span>
           </a>
         </div>
-
       </div>
 
       <!-- 3 STATS PROOF MINH BẠCH DƯỚI CÙNG -->
@@ -2813,7 +2767,6 @@
   <!-- Scripts -->
   <script src="/assets/js/main.js"></script>
   <script src="/assets/js/search-modal.js"></script>
-  <script src="/assets/js/holland-quiz.js"></script>
   <script src="/assets/js/cost-calculator.js"></script>
   <script src="/assets/js/destination-matcher.js"></script>
 </body>
