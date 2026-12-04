@@ -249,33 +249,84 @@
   </header>
 
   <!-- Page Banner -->
-  <section class="bg-brand-navy text-white py-12 md:py-16">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 text-center space-y-3">
-      <span class="text-xs font-bold uppercase tracking-wider text-amber-400">Cơ Hội Săn Học Bổng 2026 - 2027</span>
-      <h1 class="text-3xl sm:text-5xl font-extrabold font-heading">Cổng Tra Cứu Học Bổng Theo Quốc Gia</h1>
-      <p class="text-sm text-slate-300 max-w-2xl mx-auto">
-        Hằng Lương hỗ trợ thẩm định hồ sơ, luyện viết bài luận SOP và luyện phỏng vấn học bổng 1:1 miễn phí cho học sinh, sinh viên.
-      </p>
+  <section class="bg-gradient-to-br from-brand-navyDark via-brand-navy to-slate-900 text-white py-12 md:py-16 relative overflow-hidden">
+    <div class="absolute -top-24 -right-24 w-96 h-96 bg-amber-500/10 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="max-w-[1536px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+      <div class="space-y-4 max-w-3xl">
+        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/20 border border-amber-400/40 text-xs font-bold uppercase tracking-wider text-amber-300">
+          <span class="w-2 h-2 rounded-full bg-amber-400 animate-ping"></span>
+          Quỹ Học Bổng Tuyển Sinh 2026 - 2027
+        </span>
+        <h1 class="text-3xl sm:text-5xl font-extrabold font-heading leading-tight">
+          Cổng Tra Cứu Học Bổng Du Học <span class="text-amber-400">20% – 100%</span>
+        </h1>
+        <p class="text-sm text-slate-300 leading-relaxed">
+          Tra cứu nhanh các suất học bổng đang mở đơn từ đối tác Úc, Mỹ, Anh, Canada, Singapore, Malaysia & Philippines — kết hợp cẩm nang điều kiện & kinh nghiệm săn học bổng thực tế.
+        </p>
+        <div class="flex flex-wrap items-center gap-3 pt-1">
+          <button onclick="openConsultModal('Thẩm định hồ sơ học bổng 1:1', 'Đánh giá GPA/IELTS & chọn suất học bổng vừa sức')" class="px-5 py-3 bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-500 hover:to-amber-600 text-slate-950 font-extrabold rounded-xl text-xs sm:text-sm shadow-lg transition-all cursor-pointer">
+            🎯 Thẩm Định Hồ Sơ Học Bổng 1:1
+          </button>
+          <a href="#cam-nang-hoc-bong" class="px-5 py-3 bg-white/10 hover:bg-white/20 text-white font-bold rounded-xl text-xs sm:text-sm border border-white/20 transition-all">
+            📖 Xem Cẩm Nang & Điều Kiện &darr;
+          </a>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-3 gap-3 sm:gap-4 lg:w-[460px] flex-shrink-0">
+        <div class="bg-white/10 backdrop-blur border border-white/15 rounded-2xl p-4 text-center">
+          <div class="text-2xl sm:text-3xl font-black text-amber-400 font-heading">20%–100%</div>
+          <div class="text-[11px] text-slate-300 mt-1">Mức giảm học phí</div>
+        </div>
+        <div class="bg-white/10 backdrop-blur border border-white/15 rounded-2xl p-4 text-center">
+          <div class="text-2xl sm:text-3xl font-black text-white font-heading">7 Nước</div>
+          <div class="text-[11px] text-slate-300 mt-1">Đối tác trực tiếp</div>
+        </div>
+        <div class="bg-white/10 backdrop-blur border border-white/15 rounded-2xl p-4 text-center">
+          <div class="text-2xl sm:text-3xl font-black text-emerald-400 font-heading">Miễn Phí</div>
+          <div class="text-[11px] text-slate-300 mt-1">Luyện SOP & Phỏng vấn</div>
+        </div>
+      </div>
     </div>
   </section>
 
-  <!-- Sticky Country Jump Bar -->
-  <div class="bg-white border-b border-slate-200 sticky top-[73px] z-40 shadow-sm overflow-x-auto">
-    <div class="max-w-7xl mx-auto px-4 flex gap-3 text-xs sm:text-sm font-semibold text-slate-600 whitespace-nowrap py-3">
-      <a href="#uc" class="px-3.5 py-1.5 rounded-full bg-slate-100 hover:bg-brand-navy hover:text-white transition-colors">🇦🇺 Học bổng Úc</a>
-      <a href="#my" class="px-3.5 py-1.5 rounded-full bg-slate-100 hover:bg-brand-navy hover:text-white transition-colors">🇺🇸 Học bổng Mỹ</a>
-      <a href="#anh" class="px-3.5 py-1.5 rounded-full bg-slate-100 hover:bg-brand-navy hover:text-white transition-colors">🇬🇧 Học bổng Anh</a>
-      <a href="#canada" class="px-3.5 py-1.5 rounded-full bg-slate-100 hover:bg-brand-navy hover:text-white transition-colors">🇨🇦 Học bổng Canada</a>
-      <a href="#singapore" class="px-3.5 py-1.5 rounded-full bg-slate-100 hover:bg-brand-navy hover:text-white transition-colors">🇸🇬 Học bổng Singapore</a>
-      <a href="#malaysia" class="px-3.5 py-1.5 rounded-full bg-slate-100 hover:bg-brand-navy hover:text-white transition-colors">🇲🇾 Học bổng Malaysia</a>
-      <a href="#philip" class="px-3.5 py-1.5 rounded-full bg-slate-100 hover:bg-brand-navy hover:text-white transition-colors">🇵🇭 Học bổng Philippines</a>
+  <!-- Sticky Interactive Filter Bar (Chuẩn Hub INEC) -->
+  <div class="bg-white/95 backdrop-blur border-b border-slate-200 sticky top-[73px] z-40 shadow-sm">
+    <div class="max-w-[1536px] mx-auto px-4 sm:px-6 lg:px-8 py-3 space-y-2.5">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <!-- Country Filter Pills -->
+        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" id="sch-country-filters">
+          <button type="button" data-filter-country="all" class="sch-c-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-brand-navy text-white transition-all cursor-pointer whitespace-nowrap">Tất cả (7 nước)</button>
+          <button type="button" data-filter-country="uc" class="sch-c-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all cursor-pointer whitespace-nowrap">🇦🇺 Úc</button>
+          <button type="button" data-filter-country="my" class="sch-c-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all cursor-pointer whitespace-nowrap">🇺🇸 Mỹ</button>
+          <button type="button" data-filter-country="anh" class="sch-c-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all cursor-pointer whitespace-nowrap">🇬🇧 Anh</button>
+          <button type="button" data-filter-country="canada" class="sch-c-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all cursor-pointer whitespace-nowrap">🇨🇦 Canada</button>
+          <button type="button" data-filter-country="singapore" class="sch-c-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all cursor-pointer whitespace-nowrap">🇸🇬 Singapore</button>
+          <button type="button" data-filter-country="malaysia" class="sch-c-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all cursor-pointer whitespace-nowrap">🇲🇾 Malaysia</button>
+          <button type="button" data-filter-country="philip" class="sch-c-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all cursor-pointer whitespace-nowrap">🇵🇭 Philippines</button>
+        </div>
+
+        <!-- Search + Tier Filter -->
+        <div class="flex flex-wrap items-center gap-2 w-full lg:w-auto">
+          <select id="sch-tier-filter" class="px-3 py-1.5 rounded-xl border border-slate-200 bg-slate-50 text-xs font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-amber-400">
+            <option value="all">Mọi mức học bổng</option>
+            <option value="high">Toàn phần / 50% – 100%</option>
+            <option value="mid">Vừa sức (20% – 50%)</option>
+            <option value="cash">Tiền mặt / Ưu đãi</option>
+          </select>
+          <input id="sch-search-input" type="text" placeholder="Tìm trường, tên học bổng..." class="flex-1 lg:w-56 px-3 py-1.5 rounded-xl border border-slate-200 bg-slate-50 text-xs text-slate-800 focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-400">
+          <span id="sch-result-count" class="text-[11px] font-bold text-amber-800 bg-amber-50 px-2.5 py-1.5 rounded-xl border border-amber-200 whitespace-nowrap">
+            21 suất
+          </span>
+        </div>
+      </div>
     </div>
   </div>
 
-  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-12 space-y-16">
+  <main class="max-w-[1536px] mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-14">
 
     <!-- 1. HỌC BỔNG ÚC -->
-    <section id="uc" class="scroll-mt-28 space-y-6">
+    <section id="uc" data-country="uc" class="sch-section scroll-mt-28 space-y-6">
       <div class="flex items-center justify-between border-b border-slate-200 pb-3">
         <div class="flex items-center gap-3">
           <span class="text-3xl">🇦🇺</span>
@@ -288,7 +339,7 @@
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover-lift flex flex-col justify-between">
+        <div data-country="uc" data-tier="high" class="sch-card bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:border-amber-400 hover-lift flex flex-col justify-between">
           <div class="space-y-3">
             <div class="flex justify-between items-start">
               <span class="text-xs font-bold px-2.5 py-0.5 rounded bg-amber-100 text-amber-900">Toàn Phần 100%</span>
@@ -307,7 +358,7 @@
           </button>
         </div>
 
-        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover-lift flex flex-col justify-between">
+        <div data-country="uc" data-tier="high" class="sch-card bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:border-amber-400 hover-lift flex flex-col justify-between">
           <div class="space-y-3">
             <div class="flex justify-between items-start">
               <span class="text-xs font-bold px-2.5 py-0.5 rounded bg-emerald-100 text-emerald-800">50% - 100% Học Phí</span>
@@ -326,7 +377,7 @@
           </button>
         </div>
 
-        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover-lift flex flex-col justify-between">
+        <div data-country="uc" data-tier="mid" class="sch-card bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:border-amber-400 hover-lift flex flex-col justify-between">
           <div class="space-y-3">
             <div class="flex justify-between items-start">
               <span class="text-xs font-bold px-2.5 py-0.5 rounded bg-blue-100 text-brand-navy">25% Học Phí</span>
@@ -345,15 +396,17 @@
           </button>
         </div>
       </div>
+    
+
     </section>
 
     <!-- 2. HỌC BỔNG MỸ -->
-    <section id="my" class="scroll-mt-28 space-y-6">
+    <section id="my" data-country="my" class="sch-section scroll-mt-28 space-y-6">
       <div class="flex items-center justify-between border-b border-slate-200 pb-3">
         <div class="flex items-center gap-3">
           <span class="text-3xl">🇺🇸</span>
           <div>
-            <h2 class="text-2xl font-bold text-brand-navy font-heading">Học Bổng Du Học Mỹ (,000 - ,000/Năm)</h2>
+            <h2 class="text-2xl font-bold text-brand-navy font-heading">Học Bổng Du Học Mỹ ($10,000 - $35,000/Năm)</h2>
             <p class="text-xs text-slate-500">Học bổng tự động xét cấp dựa trên học bạ THPT và thành tích ngoại khóa</p>
           </div>
         </div>
@@ -361,10 +414,10 @@
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover-lift flex flex-col justify-between">
+        <div data-country="my" data-tier="cash" class="sch-card bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:border-amber-400 hover-lift flex flex-col justify-between">
           <div class="space-y-3">
             <div class="flex justify-between items-start">
-              <span class="text-xs font-bold px-2.5 py-0.5 rounded bg-emerald-100 text-emerald-800">Tới ,500/Năm</span>
+              <span class="text-xs font-bold px-2.5 py-0.5 rounded bg-emerald-100 text-emerald-800">Tới $15,500/Năm</span>
               <span class="text-xs text-slate-400">Tái cấp 4 năm</span>
             </div>
             <h3 class="text-lg font-bold text-slate-900 font-heading">ASU New American University Award</h3>
@@ -380,10 +433,10 @@
           </button>
         </div>
 
-        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover-lift flex flex-col justify-between">
+        <div data-country="my" data-tier="mid" class="sch-card bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:border-amber-400 hover-lift flex flex-col justify-between">
           <div class="space-y-3">
             <div class="flex justify-between items-start">
-              <span class="text-xs font-bold px-2.5 py-0.5 rounded bg-emerald-100 text-emerald-800">Tới ,000/Năm</span>
+              <span class="text-xs font-bold px-2.5 py-0.5 rounded bg-emerald-100 text-emerald-800">Tới $20,000/Năm</span>
               <span class="text-xs text-slate-400">Chuyên ngành STEM</span>
             </div>
             <h3 class="text-lg font-bold text-slate-900 font-heading">FIT Global Panther Merit Scholarship</h3>
@@ -399,7 +452,7 @@
           </button>
         </div>
 
-        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover-lift flex flex-col justify-between">
+        <div data-country="my" data-tier="cash" class="sch-card bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:border-amber-400 hover-lift flex flex-col justify-between">
           <div class="space-y-3">
             <div class="flex justify-between items-start">
               <span class="text-xs font-bold px-2.5 py-0.5 rounded bg-blue-100 text-brand-navy">Miễn Giảm Học Phí</span>
@@ -408,7 +461,7 @@
             <h3 class="text-lg font-bold text-slate-900 font-heading">Shoreline Honors & Merit Grant</h3>
             <p class="text-xs text-blue-700 font-bold">Shoreline Community College (Seattle)</p>
             <div class="text-xs text-slate-600 space-y-1 bg-slate-50 p-3 rounded-xl">
-              <p>• <strong>Trị giá:</strong> Học bổng nhập học ,000 - ,000</p>
+              <p>• <strong>Trị giá:</strong> Học bổng nhập học $1,000 - $2,000</p>
               <p>• <strong>Học phí sau ưu đãi:</strong> Chỉ còn khoảng 9,000 USD/năm</p>
               <p>• <strong>Lộ trình:</strong> Chuyển tiếp thẳng vào năm 3 các đại học Top Mỹ</p>
             </div>
@@ -418,10 +471,12 @@
           </button>
         </div>
       </div>
+    
+
     </section>
 
     <!-- 3. HỌC BỔNG ANH QUỐC -->
-    <section id="anh" class="scroll-mt-28 space-y-6">
+    <section id="anh" data-country="anh" class="sch-section scroll-mt-28 space-y-6">
       <div class="flex items-center justify-between border-b border-slate-200 pb-3">
         <div class="flex items-center gap-3">
           <span class="text-3xl">🇬🇧</span>
@@ -434,7 +489,7 @@
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover-lift flex flex-col justify-between">
+        <div data-country="anh" data-tier="cash" class="sch-card bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:border-amber-400 hover-lift flex flex-col justify-between">
           <div class="space-y-3">
             <div class="flex justify-between items-start">
               <span class="text-xs font-bold px-2.5 py-0.5 rounded bg-emerald-100 text-emerald-800">Trị Giá £5,000</span>
@@ -453,7 +508,7 @@
           </button>
         </div>
 
-        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover-lift flex flex-col justify-between">
+        <div data-country="anh" data-tier="mid" class="sch-card bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:border-amber-400 hover-lift flex flex-col justify-between">
           <div class="space-y-3">
             <div class="flex justify-between items-start">
               <span class="text-xs font-bold px-2.5 py-0.5 rounded bg-blue-100 text-brand-navy">Trị Giá £3,500</span>
@@ -472,7 +527,7 @@
           </button>
         </div>
 
-        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover-lift flex flex-col justify-between">
+        <div data-country="anh" data-tier="cash" class="sch-card bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:border-amber-400 hover-lift flex flex-col justify-between">
           <div class="space-y-3">
             <div class="flex justify-between items-start">
               <span class="text-xs font-bold px-2.5 py-0.5 rounded bg-blue-100 text-brand-navy">Trị Giá £2,500</span>
@@ -491,15 +546,17 @@
           </button>
         </div>
       </div>
+    
+
     </section>
 
     <!-- 4. HỌC BỔNG CANADA -->
-    <section id="canada" class="scroll-mt-28 space-y-6">
+    <section id="canada" data-country="canada" class="sch-section scroll-mt-28 space-y-6">
       <div class="flex items-center justify-between border-b border-slate-200 pb-3">
         <div class="flex items-center gap-3">
           <span class="text-3xl">🇨🇦</span>
           <div>
-            <h2 class="text-2xl font-bold text-brand-navy font-heading">Học Bổng Du Học Canada (,000 - ,000 CAD)</h2>
+            <h2 class="text-2xl font-bold text-brand-navy font-heading">Học Bổng Du Học Canada (2,000 - 4,000 CAD)</h2>
             <p class="text-xs text-slate-500">Các suất học bổng đầu vào và hỗ trợ tài chính từ các trường Cao đẳng, Đại học công lập</p>
           </div>
         </div>
@@ -507,10 +564,10 @@
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover-lift flex flex-col justify-between">
+        <div data-country="canada" data-tier="cash" class="sch-card bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:border-amber-400 hover-lift flex flex-col justify-between">
           <div class="space-y-3">
             <div class="flex justify-between items-start">
-              <span class="text-xs font-bold px-2.5 py-0.5 rounded bg-emerald-100 text-emerald-800">,000 CAD</span>
+              <span class="text-xs font-bold px-2.5 py-0.5 rounded bg-emerald-100 text-emerald-800">2,000 - 4,000 CAD</span>
               <span class="text-xs text-slate-400">Đầu vào tự động</span>
             </div>
             <h3 class="text-lg font-bold text-slate-900 font-heading">Fanshawe Entrance Award</h3>
@@ -526,10 +583,10 @@
           </button>
         </div>
 
-        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover-lift flex flex-col justify-between">
+        <div data-country="canada" data-tier="cash" class="sch-card bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:border-amber-400 hover-lift flex flex-col justify-between">
           <div class="space-y-3">
             <div class="flex justify-between items-start">
-              <span class="text-xs font-bold px-2.5 py-0.5 rounded bg-emerald-100 text-emerald-800">,000 CAD</span>
+              <span class="text-xs font-bold px-2.5 py-0.5 rounded bg-emerald-100 text-emerald-800">2,000 - 4,000 CAD</span>
               <span class="text-xs text-slate-400">Toronto Campus</span>
             </div>
             <h3 class="text-lg font-bold text-slate-900 font-heading">Seneca Global Achievement Award</h3>
@@ -545,10 +602,10 @@
           </button>
         </div>
 
-        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover-lift flex flex-col justify-between">
+        <div data-country="canada" data-tier="cash" class="sch-card bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:border-amber-400 hover-lift flex flex-col justify-between">
           <div class="space-y-3">
             <div class="flex justify-between items-start">
-              <span class="text-xs font-bold px-2.5 py-0.5 rounded bg-blue-100 text-brand-navy">,000 CAD</span>
+              <span class="text-xs font-bold px-2.5 py-0.5 rounded bg-blue-100 text-brand-navy">2,000 - 4,000 CAD</span>
               <span class="text-xs text-slate-400">Bậc Cử nhân</span>
             </div>
             <h3 class="text-lg font-bold text-slate-900 font-heading">TRU International Athletic & Academic Award</h3>
@@ -564,10 +621,12 @@
           </button>
         </div>
       </div>
+    
+
     </section>
 
     <!-- 5. HỌC BỔNG SINGAPORE -->
-    <section id="singapore" class="scroll-mt-28 space-y-6">
+    <section id="singapore" data-country="singapore" class="sch-section scroll-mt-28 space-y-6">
       <div class="flex items-center justify-between border-b border-slate-200 pb-3">
         <div class="flex items-center gap-3">
           <span class="text-3xl">🇸🇬</span>
@@ -580,7 +639,7 @@
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover-lift flex flex-col justify-between">
+        <div data-country="singapore" data-tier="high" class="sch-card bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:border-amber-400 hover-lift flex flex-col justify-between">
           <div class="space-y-3">
             <div class="flex justify-between items-start">
               <span class="text-xs font-bold px-2.5 py-0.5 rounded bg-amber-100 text-amber-900">100% Học Phí</span>
@@ -599,7 +658,7 @@
           </button>
         </div>
 
-        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover-lift flex flex-col justify-between">
+        <div data-country="singapore" data-tier="mid" class="sch-card bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:border-amber-400 hover-lift flex flex-col justify-between">
           <div class="space-y-3">
             <div class="flex justify-between items-start">
               <span class="text-xs font-bold px-2.5 py-0.5 rounded bg-emerald-100 text-emerald-800">25% - 50% Học Phí</span>
@@ -618,7 +677,7 @@
           </button>
         </div>
 
-        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover-lift flex flex-col justify-between">
+        <div data-country="singapore" data-tier="high" class="sch-card bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:border-amber-400 hover-lift flex flex-col justify-between">
           <div class="space-y-3">
             <div class="flex justify-between items-start">
               <span class="text-xs font-bold px-2.5 py-0.5 rounded bg-blue-100 text-brand-navy">100% Học Phí 1 Năm</span>
@@ -637,10 +696,12 @@
           </button>
         </div>
       </div>
+    
+
     </section>
 
     <!-- 6. HỌC BỔNG MALAYSIA -->
-    <section id="malaysia" class="scroll-mt-28 space-y-6">
+    <section id="malaysia" data-country="malaysia" class="sch-section scroll-mt-28 space-y-6">
       <div class="flex items-center justify-between border-b border-slate-200 pb-3">
         <div class="flex items-center gap-3">
           <span class="text-3xl">🇲🇾</span>
@@ -653,7 +714,7 @@
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover-lift flex flex-col justify-between">
+        <div data-country="malaysia" data-tier="high" class="sch-card bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:border-amber-400 hover-lift flex flex-col justify-between">
           <div class="space-y-3">
             <div class="flex justify-between items-start">
               <span class="text-xs font-bold px-2.5 py-0.5 rounded bg-amber-100 text-amber-900">100% Toàn Phần</span>
@@ -672,7 +733,7 @@
           </button>
         </div>
 
-        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover-lift flex flex-col justify-between">
+        <div data-country="malaysia" data-tier="high" class="sch-card bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:border-amber-400 hover-lift flex flex-col justify-between">
           <div class="space-y-3">
             <div class="flex justify-between items-start">
               <span class="text-xs font-bold px-2.5 py-0.5 rounded bg-emerald-100 text-emerald-800">50% - 100% Học Phí</span>
@@ -691,7 +752,7 @@
           </button>
         </div>
 
-        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover-lift flex flex-col justify-between">
+        <div data-country="malaysia" data-tier="mid" class="sch-card bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:border-amber-400 hover-lift flex flex-col justify-between">
           <div class="space-y-3">
             <div class="flex justify-between items-start">
               <span class="text-xs font-bold px-2.5 py-0.5 rounded bg-blue-100 text-brand-navy">30% - 50% Học Phí</span>
@@ -710,10 +771,12 @@
           </button>
         </div>
       </div>
+    
+
     </section>
 
     <!-- 7. HỌC BỔNG PHILIPPINES -->
-    <section id="philip" class="scroll-mt-28 space-y-6">
+    <section id="philip" data-country="philip" class="sch-section scroll-mt-28 space-y-6">
       <div class="flex items-center justify-between border-b border-slate-200 pb-3">
         <div class="flex items-center gap-3">
           <span class="text-3xl">🇵🇭</span>
@@ -726,7 +789,7 @@
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover-lift flex flex-col justify-between">
+        <div data-country="philip" data-tier="mid" class="sch-card bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:border-amber-400 hover-lift flex flex-col justify-between">
           <div class="space-y-3">
             <div class="flex justify-between items-start">
               <span class="text-xs font-bold px-2.5 py-0.5 rounded bg-emerald-100 text-emerald-800">Giảm 20% Học Phí</span>
@@ -745,16 +808,16 @@
           </button>
         </div>
 
-        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover-lift flex flex-col justify-between">
+        <div data-country="philip" data-tier="cash" class="sch-card bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:border-amber-400 hover-lift flex flex-col justify-between">
           <div class="space-y-3">
             <div class="flex justify-between items-start">
-              <span class="text-xs font-bold px-2.5 py-0.5 rounded bg-emerald-100 text-emerald-800">Tặng  - ,000</span>
+              <span class="text-xs font-bold px-2.5 py-0.5 rounded bg-emerald-100 text-emerald-800">Tặng $500 - $1,000</span>
               <span class="text-xs text-slate-400">Đăng ký sớm</span>
             </div>
             <h3 class="text-lg font-bold text-slate-900 font-heading">CIA Cebu Early Bird Scholarship</h3>
             <p class="text-xs text-blue-700 font-bold">CIA Cebu International Academy</p>
             <div class="text-xs text-slate-600 space-y-1 bg-slate-50 p-3 rounded-xl">
-              <p>• <strong>Trị giá:</strong> Trừ thẳng  - ,000 vào tổng chi phí khóa học</p>
+              <p>• <strong>Trị giá:</strong> Trừ thẳng $500 - $1,000 vào tổng chi phí khóa học</p>
               <p>• <strong>Dịch vụ:</strong> Ở phòng khách sạn resort 4 sao, hồ bơi, gym miễn phí</p>
               <p>• <strong>Khóa học:</strong> Tiếng Anh giao tiếp ESL & IELTS cấp tốc</p>
             </div>
@@ -764,10 +827,10 @@
           </button>
         </div>
 
-        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover-lift flex flex-col justify-between">
+        <div data-country="philip" data-tier="high" class="sch-card bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:border-amber-400 hover-lift flex flex-col justify-between">
           <div class="space-y-3">
             <div class="flex justify-between items-start">
-              <span class="text-xs font-bold px-2.5 py-0.5 rounded bg-blue-100 text-brand-navy">Giảm  / 4 Tuần</span>
+              <span class="text-xs font-bold px-2.5 py-0.5 rounded bg-blue-100 text-brand-navy">Giảm $200 / 4 Tuần</span>
               <span class="text-xs text-slate-400">Cơ sở mới</span>
             </div>
             <h3 class="text-lg font-bold text-slate-900 font-heading">B'CEBU Campus Promotion</h3>
@@ -778,9 +841,149 @@
               <p>• <strong>Mục tiêu:</strong> Tăng 1.5 band điểm IELTS trong 8 tuần</p>
             </div>
           </div>
-          <button onclick="openConsultModal('Ưu đãi BCEBU', 'Tư vấn ưu đãi B'CEBU')" class="w-full mt-4 py-2 bg-brand-navy hover:bg-brand-navyLight text-white font-bold rounded-xl text-xs transition-colors shadow">
+          <button onclick="openConsultModal('Ưu đãi BCEBU', 'Tư vấn ưu đãi BCEBU')" class="w-full mt-4 py-2 bg-brand-navy hover:bg-brand-navyLight text-white font-bold rounded-xl text-xs transition-colors shadow">
             Nộp Hồ Sơ Xét Học Bổng
           </button>
+        </div>
+      </div>
+    
+
+    </section>
+
+    <!-- EMPTY FILTER STATE -->
+    <div id="sch-empty-state" class="hidden bg-white rounded-3xl p-10 border border-slate-200 text-center space-y-3 shadow-sm">
+      <div class="text-4xl">🔍</div>
+      <h3 class="text-lg font-extrabold text-brand-navy font-heading">Không tìm thấy suất học bổng khớp bộ lọc</h3>
+      <p class="text-xs sm:text-sm text-slate-500 max-w-md mx-auto">Thử bỏ bớt bộ lọc hoặc đặt lịch thẩm định hồ sơ miễn phí để chuyên viên Hằng Lương tìm suất học bổng phù hợp GPA của bạn.</p>
+      <div class="pt-2 flex flex-wrap justify-center gap-3">
+        <button type="button" onclick="resetSchFilters()" class="px-5 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold rounded-xl text-xs cursor-pointer">Xem lại tất cả 21 suất</button>
+        <button type="button" onclick="openConsultModal('Tìm học bổng theo GPA', 'Nhờ chuyên viên tìm học bổng phù hợp')" class="px-5 py-2.5 bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold rounded-xl text-xs cursor-pointer">Tư vấn tìm học bổng 1:1</button>
+      </div>
+    </div>
+
+    <!-- ==================== CẨM NANG SEO & KINH NGHIỆM SĂN HỌC BỔNG (HỌC TINH HOA EDUTIME) ==================== -->
+    <section id="cam-nang-hoc-bong" class="scroll-mt-28 bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-10 space-y-8">
+      <div class="border-b border-slate-200 pb-6 flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+        <div class="space-y-2 max-w-3xl">
+          <span class="inline-block text-xs font-bold uppercase tracking-wider text-amber-700 bg-amber-50 px-3 py-1 rounded-full border border-amber-200">
+            Cẩm Nang Săn Học Bổng 2026 – 2027
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-black text-brand-navy font-heading">
+            Điều Kiện, Lộ Trình & Kinh Nghiệm Xin Học Bổng Du Học Thực Tế
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-600">
+            Tổng hợp kinh nghiệm thực chiến từ hơn 20 năm xử lý hồ sơ tại Hằng Lương — giúp phụ huynh và học sinh phân biệt rõ giữa học bổng cạnh tranh cao và học bổng vừa sức dễ đạt.
+          </p>
+        </div>
+        <button onclick="openConsultModal('Thẩm định GPA & Học bổng', 'Gửi học bạ để check tỷ lệ đậu học bổng')" class="px-5 py-3 bg-brand-navy hover:bg-brand-navyLight text-amber-400 font-extrabold rounded-xl text-xs shadow whitespace-nowrap self-start lg:self-auto cursor-pointer">
+          📋 Gửi Học Bạ Check Suất Học Bổng &rarr;
+        </button>
+      </div>
+
+      <!-- MỤC LỤC BÀI VIẾT (TABLE OF CONTENTS) -->
+      <div class="bg-slate-50 rounded-2xl p-5 border border-slate-200">
+        <div class="text-xs font-extrabold uppercase tracking-wider text-brand-navy mb-3 flex items-center gap-2">
+          <span>📑</span> Mục lục cẩm nang nhanh
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 text-xs font-semibold text-slate-700">
+          <a href="#phan-loai-hoc-bong" class="p-2.5 rounded-xl bg-white border border-slate-200 hover:border-amber-400 hover:text-amber-700 transition-colors">1. Phân loại 3 nhóm học bổng</a>
+          <a href="#dieu-kien-timeline" class="p-2.5 rounded-xl bg-white border border-slate-200 hover:border-amber-400 hover:text-amber-700 transition-colors">2. Điều kiện & Timeline vàng</a>
+          <a href="#luu-y-mat-hoc-bong" class="p-2.5 rounded-xl bg-white border border-slate-200 hover:border-amber-400 hover:text-amber-700 transition-colors">3. 4 Lưu ý tránh mất học bổng</a>
+          <a href="#faq-hoc-bong" class="p-2.5 rounded-xl bg-white border border-slate-200 hover:border-amber-400 hover:text-amber-700 transition-colors">4. Hỏi đáp nhanh (FAQ)</a>
+        </div>
+      </div>
+
+      <!-- H2: 1. PHÂN LOẠI -->
+      <div id="phan-loai-hoc-bong" class="scroll-mt-28 space-y-4">
+        <h2 class="text-xl sm:text-2xl font-extrabold text-brand-navy font-heading">
+          1. Phân loại 3 nhóm học bổng du học phổ biến 2026 – 2027
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5 text-xs sm:text-sm text-slate-600">
+          <div class="p-5 rounded-2xl bg-amber-50/60 border border-amber-200 space-y-2">
+            <h3 class="font-extrabold text-brand-navy text-base">🏆 Học bổng Xuất sắc (50% – 100%)</h3>
+            <p>Thường yêu cầu GPA từ 8.5+, IELTS 6.5–7.0+, bài luận cá nhân (SOP) và phỏng vấn trực tiếp với hội đồng trường. Số lượng giới hạn, cạnh tranh cao.</p>
+          </div>
+          <div class="p-5 rounded-2xl bg-emerald-50/70 border border-emerald-200 space-y-2">
+            <h3 class="font-extrabold text-emerald-900 text-base">✅ Học bổng Vừa Sức (20% – 50%)</h3>
+            <p><strong>Nhóm dễ đạt nhất cho học sinh GPA 7.0 – 8.0:</strong> Nhiều trường tại Malaysia, Singapore, Úc xét tự động theo học bạ, không cần phỏng vấn gắt gao, giảm trực tiếp vào học phí.</p>
+          </div>
+          <div class="p-5 rounded-2xl bg-blue-50/60 border border-blue-200 space-y-2">
+            <h3 class="font-extrabold text-brand-navy text-base">💵 Học bổng Đầu vào / Early Bird</h3>
+            <p>Mức hỗ trợ cố định ($1,000 – $5,000 hoặc 2,000 – 4,000 CAD) dành cho học sinh nộp hồ sơ sớm trước hạn đóng kỳ nhập học 4–6 tháng.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- H2: 2. ĐIỀU KIỆN & TIMELINE -->
+      <div id="dieu-kien-timeline" class="scroll-mt-28 space-y-4">
+        <h2 class="text-xl sm:text-2xl font-extrabold text-brand-navy font-heading">
+          2. Điều kiện hồ sơ & Lộ trình chuẩn bị (Timeline vàng)
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 text-xs sm:text-sm text-slate-600">
+          <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+            <h3 class="font-bold text-brand-navy text-base">Hồ sơ học thuật cơ bản</h3>
+            <ul class="space-y-1.5 list-disc pl-5">
+              <li>Học bạ 2–3 năm gần nhất (hoặc bảng điểm Đại học nếu xin Thạc sĩ).</li>
+              <li>Chứng chỉ tiếng Anh (IELTS/PTE/TOEFL) — một số trường cho phép nộp thiếu và bổ sung sau hoặc thi bài test nội bộ.</li>
+              <li>Bài luận mục tiêu học tập (SOP) & Thư giới thiệu (cho các suất từ 50% trở lên).</li>
+            </ul>
+          </div>
+          <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+            <h3 class="font-bold text-brand-navy text-base">Mốc thời gian nên nộp đơn</h3>
+            <ul class="space-y-1.5 list-disc pl-5">
+              <li><strong>Trước kỳ nhập học 6–9 tháng:</strong> Thẩm định hồ sơ, chọn danh sách 3–5 trường có suất học bổng phù hợp GPA.</li>
+              <li><strong>Trước 4–6 tháng:</strong> Nộp hồ sơ xin Thư mời (Offer Letter) kèm đơn xét học bổng đợt sớm.</li>
+              <li><strong>Trước 2–3 tháng:</strong> Luyện phỏng vấn 1:1 (nếu có) và hoàn tất thủ tục Visa.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- H2: 3. LƯU Ý THỰC TẾ -->
+      <div id="luu-y-mat-hoc-bong" class="scroll-mt-28 space-y-3">
+        <h2 class="text-xl sm:text-2xl font-extrabold text-brand-navy font-heading">
+          3. 4 Lưu ý thực tế để không bị hụt hoặc mất suất học bổng
+        </h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs text-slate-600">
+          <div class="p-4 rounded-xl border border-slate-200 bg-white">
+            <div class="font-bold text-brand-navy mb-1">1. Kiểm tra giảm 1 năm hay toàn khóa</div>
+            <p>Cần đọc kỹ điều khoản xem học bổng trừ vào năm nhất hay chia đều cho suốt 3–4 năm học.</p>
+          </div>
+          <div class="p-4 rounded-xl border border-slate-200 bg-white">
+            <div class="font-bold text-brand-navy mb-1">2. Điều kiện duy trì GPA năm sau</div>
+            <p>Một số học bổng toàn khóa yêu cầu giữ mức điểm trung bình hàng năm mới được gia hạn.</p>
+          </div>
+          <div class="p-4 rounded-xl border border-slate-200 bg-white">
+            <div class="font-bold text-brand-navy mb-1">3. Đừng chỉ nhìn suất 100%</div>
+            <p>Với GPA 7.0–8.0, săn các suất 25%–50% có tỷ lệ đậu cao hơn nhiều và giảm ngay gánh nặng học phí.</p>
+          </div>
+          <div class="p-4 rounded-xl border border-slate-200 bg-white">
+            <div class="font-bold text-brand-navy mb-1">4. Hạn chót đóng quỹ sớm</div>
+            <p>Nhiều trường đóng quỹ ngay khi hết suất (first-come, first-served) dù chưa tới ngày hết hạn.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- H2: 4. FAQ -->
+      <div id="faq-hoc-bong" class="scroll-mt-28 space-y-3">
+        <h2 class="text-xl sm:text-2xl font-extrabold text-brand-navy font-heading">
+          4. Câu hỏi thường gặp (FAQ)
+        </h2>
+        <div class="space-y-2.5 text-xs sm:text-sm">
+          <details class="group bg-slate-50 rounded-xl border border-slate-200 p-4">
+            <summary class="font-bold text-brand-navy cursor-pointer flex justify-between items-center">
+              <span>Học lực 7.0 – 7.5 và chưa có IELTS có xin được học bổng không?</span>
+              <span class="text-amber-600 group-open:rotate-180 transition-transform">▾</span>
+            </summary>
+            <p class="text-slate-600 mt-2 leading-relaxed">Hoàn toàn có thể. Nhiều trường đối tác tại Malaysia (APU, Taylor's, UCSI), Singapore và một số trường tại Úc/Canada có suất học bổng 20%–35% xét theo học bạ và cho phép làm bài test tiếng Anh đầu vào hoặc bổ sung IELTS sau.</p>
+          </details>
+          <details class="group bg-slate-50 rounded-xl border border-slate-200 p-4">
+            <summary class="font-bold text-brand-navy cursor-pointer flex justify-between items-center">
+              <span>Nộp hồ sơ xin học bổng qua Hằng Lương có mất phí dịch vụ riêng không?</span>
+              <span class="text-amber-600 group-open:rotate-180 transition-transform">▾</span>
+            </summary>
+            <p class="text-slate-600 mt-2 leading-relaxed">Hằng Lương là đại diện tuyển sinh chính thức của hơn 500+ trường đối tác nên hỗ trợ thẩm định hồ sơ, sửa bài luận SOP và luyện phỏng vấn học bổng 1:1 miễn phí cho học sinh làm hồ sơ du học tại trung tâm.</p>
+          </details>
         </div>
       </div>
     </section>
@@ -997,9 +1200,91 @@
   <div id="toast-container"></div>
   <script src="/assets/js/main.js"></script>
   <script src="/assets/js/search-modal.js"></script>
+  <script>
+    (function () {
+      let activeCountry = 'all';
+      const tierSelect = document.getElementById('sch-tier-filter');
+      const searchInput = document.getElementById('sch-search-input');
+      const countBadge = document.getElementById('sch-result-count');
+      const emptyState = document.getElementById('sch-empty-state');
+      const countryBtns = document.querySelectorAll('.sch-c-btn');
+      const sections = document.querySelectorAll('.sch-section');
+      const cards = document.querySelectorAll('.sch-card');
 
-  <div id="toast-container"></div>
-  <script src="/assets/js/main.js"></script>
-  <script src="/assets/js/search-modal.js"></script>
+      function applySchFilters() {
+        const tier = tierSelect ? tierSelect.value : 'all';
+        const q = (searchInput ? searchInput.value : '').trim().toLowerCase();
+        let visibleCount = 0;
+
+        sections.forEach(sec => {
+          const secCountry = sec.getAttribute('data-country');
+          let secVisible = 0;
+          sec.querySelectorAll('.sch-card').forEach(card => {
+            const cTier = card.getAttribute('data-tier');
+            const matchCountry = (activeCountry === 'all' || secCountry === activeCountry);
+            const matchTier = (tier === 'all' || cTier === tier);
+            const matchQuery = (!q || card.textContent.toLowerCase().includes(q));
+            if (matchCountry && matchTier && matchQuery) {
+              card.classList.remove('hidden');
+              secVisible++;
+              visibleCount++;
+            } else {
+              card.classList.add('hidden');
+            }
+          });
+          if (secVisible > 0) {
+            sec.classList.remove('hidden');
+          } else {
+            sec.classList.add('hidden');
+          }
+        });
+
+        if (countBadge) countBadge.textContent = `${visibleCount} suất`;
+        if (emptyState) {
+          if (visibleCount === 0) emptyState.classList.remove('hidden');
+          else emptyState.classList.add('hidden');
+        }
+      }
+
+      countryBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeCountry = btn.getAttribute('data-filter-country');
+          countryBtns.forEach(b => {
+            b.classList.remove('bg-brand-navy', 'text-white', 'font-bold');
+            b.classList.add('bg-slate-100', 'text-slate-700', 'font-semibold');
+          });
+          btn.classList.remove('bg-slate-100', 'text-slate-700', 'font-semibold');
+          btn.classList.add('bg-brand-navy', 'text-white', 'font-bold');
+          applySchFilters();
+        });
+      });
+
+      if (tierSelect) tierSelect.addEventListener('change', applySchFilters);
+      if (searchInput) searchInput.addEventListener('input', applySchFilters);
+
+      window.resetSchFilters = function () {
+        activeCountry = 'all';
+        if (tierSelect) tierSelect.value = 'all';
+        if (searchInput) searchInput.value = '';
+        countryBtns.forEach(b => {
+          if (b.getAttribute('data-filter-country') === 'all') {
+            b.classList.remove('bg-slate-100', 'text-slate-700', 'font-semibold');
+            b.classList.add('bg-brand-navy', 'text-white', 'font-bold');
+          } else {
+            b.classList.remove('bg-brand-navy', 'text-white', 'font-bold');
+            b.classList.add('bg-slate-100', 'text-slate-700', 'font-semibold');
+          }
+        });
+        applySchFilters();
+      };
+
+      // Support direct hash navigation (#uc, #malaysia, etc.)
+      if (window.location.hash) {
+        const h = window.location.hash.replace('#', '');
+        const matchingBtn = document.querySelector(`.sch-c-btn[data-filter-country="${h}"]`);
+        if (matchingBtn) matchingBtn.click();
+      }
+    })();
+  </script>
 </body>
 </html>
